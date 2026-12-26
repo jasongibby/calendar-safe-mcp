@@ -50,6 +50,11 @@ Privacy & Security → Calendars**.
 - Create and update responses stay compact and never echo notes, URLs, or alarms.
 - Text queries search titles only unless `search_notes=true` is passed.
 - Date ranges are limited to 366 days and response limits are capped at 1,000.
+- Calendars can be selected by name or ID; `list_calendars` also returns the account name,
+  which may be an email address.
+- Tools declare read-only and destructive hints so clients can prompt appropriately.
+- All-day events keep the dates given, and a midnight end is exclusive.
+- Failed updates are rolled back. Invalid URLs are rejected before any change.
 - Recurring updates require an explicit `span` of `this` or `future`.
 - Event contents are never logged by the server.
 - Delete and recurrence-creation tools are intentionally omitted.
