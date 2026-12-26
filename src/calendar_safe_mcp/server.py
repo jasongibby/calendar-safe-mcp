@@ -75,8 +75,12 @@ def _native_url(url: str | None) -> Any:
     """Return an NSURL, or None when the URL is omitted or being cleared."""
     if not url:
         return None
-    native = NSURL.URLWithString_(url)
-    if native is None or not urlsplit(url).scheme:
+    try:
+        has_scheme = bool(urlsplit(url).scheme)
+    except ValueError:
+        has_scheme = False
+    native = NSURL.URLWithString_(url) if has_scheme else None
+    if native is None:
         raise ValueError("url must be a valid absolute URL such as https://example.com")
     return native
 

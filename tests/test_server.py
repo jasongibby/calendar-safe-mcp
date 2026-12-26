@@ -264,6 +264,13 @@ class RegressionTests(unittest.TestCase):
                     )
                 get_manager.assert_not_called()
 
+    def test_url_validation_does_not_depend_on_the_macos_version(self):
+        # Some macOS versions return an NSURL for malformed input instead of None.
+        for url in ("http://[bad", "not a url"):
+            with self.subTest(url=url), patch.object(server, "NSURL"):
+                with self.assertRaisesRegex(ValueError, "url must be a valid absolute URL"):
+                    server._native_url(url)
+
     def test_empty_url_clears_the_existing_url(self):
         event = make_event()
         self.run_tool(
